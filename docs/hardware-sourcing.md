@@ -13,7 +13,7 @@ This tracker records robot-specific parts as they are ordered, received, checked
 - The switched raw battery branch is connected to the Waveshare controller and all 14 main servos have responded to both laptop and Pi status checks. On 2026-11-09, all reported torque disabled, error status 0, and 7.9–8.0V. Loaded supply testing and final Pi/sensor power integration remain outstanding.
 - The replacement Pi Zero 2 W with a pre-soldered GPIO header has arrived. It boots from the existing microSD card and accepts SSH; the existing v2 runtime installation passes its dependency check.
 - The USB OTG adapter/data cable is received and tested. Pi USB enumeration, Python serial-port access, and read-only servo communication are complete. The BNO055 is still unconnected; its wiring and sensor checks are next. See the [current checkpoint](build-log.md#2026-11-09---pi-to-servo-communication-confirmed).
-- Added a dedicated BNO055 photo on 2026-11-10. The board matches the STEMMA QT/Qwiic version, with two pre-fitted sockets and loose headers. A suitable socket-to-Pi cable could avoid soldering the IMU headers; ownership of that cable is not yet confirmed. See the [photo and connector notes](build-log.md#2026-11-10---bno055-imu-reference-photo).
+- Added a dedicated BNO055 photo on 2026-11-10. The board matches the STEMMA QT/Qwiic version, with two pre-fitted sockets and loose headers. The matching QT-to-female-header cable arrived on 2026-11-17, so the IMU headers do not need to be soldered for this connection. The IMU remains unconnected and untested; see the [cable arrival checkpoint](build-log.md#2026-11-17---bno055-imu-cable-received).
 
 ## Parts Tracker
 
@@ -44,6 +44,7 @@ This tracker records robot-specific parts as they are ordered, received, checked
 | Wiring | DC barrel plug/socket screw-terminal adapters | 1 kit | Received | 2026-08-21 | Confirm connector size, centre polarity, voltage, and current suitability before use. |
 | Wiring | Red and black power wire | 2 rolls | Received | 2026-08-21 | Confirm conductor gauge and current capacity before assigning it to the battery or servo power path. |
 | Wiring | Micro-USB OTG adapter and USB data cable for Waveshare USB-C | 1 set | Received / communication tested | 2026-11-09 | Connects the Pi's USB data port to the controller. Detected as USB 1a86:55d3 and /dev/ttyACM0; stable by-id link and successful servo checks recorded in the build log. |
+| Wiring | STEMMA QT/Qwiic JST-SH 4-pin to female header cable, 150 mm | 1 | Received / not connected | 2026-11-17 | Photo confirms a four-pin QT plug and individual female header sockets. Intended for the BNO055-to-Pi I2C connection; verify each wire against the board labels and Pi pinout before connecting. |
 | Wiring | Remaining leads and cable management | As needed | To order / confirm | 2026-08-21 | Final connector and cable-routing requirements still need confirming during assembly. |
 
 ## Received Photos
@@ -73,12 +74,13 @@ This tracker records robot-specific parts as they are ordered, received, checked
 | Replacement Raspberry Pi Zero 2 W with pre-soldered header | [raspberry-pi-zero-2w-presoldered-2026-11-07.jpg](../photos/hardware/raspberry-pi-zero-2w-presoldered-2026-11-07.jpg) |
 | Pi-to-Waveshare servo communication setup | [pi-servo-communication-checkpoint-2026-11-09.jpg](../photos/hardware/pi-servo-communication-checkpoint-2026-11-09.jpg) |
 | BNO055 IMU breakout with STEMMA QT sockets and loose headers | [bno055-imu-breakout-2026-11-10.jpg](../photos/hardware/bno055-imu-breakout-2026-11-10.jpg) |
+| BNO055 STEMMA QT cable with female header sockets | [bno055-imu-cable-2026-11-17.jpg](../photos/hardware/bno055-imu-cable-2026-11-17.jpg) |
 
 ## Next Checks
 
 - Verify USB-C charging operation in a controlled test before relying on onboard charging.
 - Keep the 18650 cells removed whenever the unfinished robot is not being worked on.
-- Choose a suitable STEMMA QT-to-female-header cable or soldered-header connection for the BNO055, then confirm its actual pin labels and mounting orientation before wiring. The QT board's header pin order differs from the older version; see the [connector notes](build-log.md#2026-11-10---bno055-imu-reference-photo). Shut down the Pi and disconnect all power before GPIO wiring changes.
+- The matching STEMMA QT-to-female-header cable has arrived. Confirm its wire order against the actual BNO055 labels and Pi physical pin numbers, and check that its 150 mm length reaches with suitable slack. Shut down the Pi and disconnect all power before wiring; keep the IMU headers unsoldered when using this cable.
 - Keep servo power off during I2C/sensor setup; USB detection and read-only servo communication have already passed.
 - Recheck supply voltage and polarity after power-wiring changes. The existing switched battery branch is already connected to the controller; it is not a new splice task.
 - Preserve the verified S01–S14 IDs and recorded joint mapping. Review runtime limits/startup behaviour and S09 clearance before any movement; successful read-only checks do not establish safe mechanical targets.

@@ -24,7 +24,7 @@ Latest checkpoint (2026-11-09): all 14 servos now respond to read-only checks fr
 
 ![Pi-to-Waveshare servo communication bench setup beside the assembled robot](photos/hardware/pi-servo-communication-checkpoint-2026-11-09.jpg)
 
-IMU preparation (2026-11-10): added a [BNO055 reference photo and connector notes](docs/build-log.md#2026-11-10---bno055-imu-reference-photo). The board matches the STEMMA QT/Qwiic version, with pre-fitted cable sockets and loose headers; it remains unconnected and untested.
+IMU preparation: the [BNO055 and its cable](docs/build-log.md#2026-11-17---bno055-imu-cable-received) are now documented. The cable matches the board's STEMMA QT socket and Pi header; the IMU is not connected or tested yet.
 
 ## Attribution
 
@@ -52,7 +52,7 @@ The Pi is now connected to the Waveshare controller through the USB OTG adapter 
 
 ## Project Progress
 
-Updated: 2026-11-10
+Updated: 2026-11-17
 
 Progress is tracked as a practical build estimate rather than an exact percentage. Printing progress is counted from the required printed part quantities in [docs/printing-progress.md](docs/printing-progress.md). The optional TPU foot bottoms are complete as an upgrade to the PLA feet.
 

@@ -1285,6 +1285,23 @@ Next:
 2. Confirm the intended IMU mounting orientation, then connect and check I2C detection and sensor readings with servo battery power off.
 3. Record the actual wiring and test results once completed; leave IMU integration marked as pending until then.
 
+## 2026-11-17 - BNO055 IMU Cable Received
+
+Status: The matching cable has arrived. The BNO055 is still not connected to the Pi and has not been electrically tested.
+
+What changed:
+
+- Added the cable arrival photo. It shows a four-pin STEMMA QT/Qwiic plug at one end and four individual female header sockets at the other, matching the documented BNO055-to-Pi connection option.
+- This cable allows the IMU to use its pre-fitted QT socket, so soldering the loose header strips onto the IMU is not needed for this connection.
+
+![BNO055 STEMMA QT cable with female header sockets beside the IMU](../photos/hardware/bno055-imu-cable-2026-11-17.jpg)
+
+Next:
+
+1. With the Pi shut down and all power disconnected, identify the cable's four conductors and match them to the BNO055 labels and the Pi's physical header pin numbers. Do not rely on wire colors alone.
+2. Check that the 150 mm cable reaches the intended IMU mounting point with slack, especially around the moving neck.
+3. Connect and verify the IMU over I2C with servo battery power off; record detection and sensor readings before treating the integration as complete.
+
 ## Entry Template
 
 ```markdown
