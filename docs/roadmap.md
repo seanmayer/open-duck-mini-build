@@ -2,9 +2,11 @@
 
 This roadmap keeps the build phased so purchases and work stay manageable.
 
-## Current Focus - 2026-11-09
+## Current Focus - 2026-12-06
 
-All 14 main servos are assembled and daisy chained, their IDs have been verified, and the physical joint mapping is recorded. Horn centring/alignment was completed before fitting and the cables have slack. The replacement Pi has working OS/SSH access and an existing v2 runtime installation with passing dependency checks. The USB OTG connection to the Waveshare is now tested: all 14 IDs responded to Pi ping/status checks, each with torque disabled, error status 0, and 7.9–8.0V reported. Paused at this read-only checkpoint; the BNO055 IMU is not connected and is the next wiring/testing task. See the [latest results and photo](build-log.md#2026-11-09---pi-to-servo-communication-confirmed).
+All 14 main servos are assembled and daisy chained, their IDs have been verified, and the physical joint mapping is recorded. Horn centring/alignment was completed before fitting and the cables have slack. The replacement Pi has working OS/SSH access and an existing v2 runtime installation with passing dependency checks. All 14 IDs passed Pi ping/status checks on 2026-11-09 with torque disabled, error status 0, and 7.9–8.0V reported.
+
+The BNO055 is now connected through its STEMMA QT cable. I2C chip identification and Python gravity readings passed, including a response to tilt. Blue/black foot-switch leads are prepared. The immediate tasks are completing and testing those switch connections, recording IMU calibration status, and checking its axis orientation against the runtime. See the [latest results, explanations, and photos](build-log.md#2026-12-06---pi-imu-checks-and-foot-switch-wire-preparation).
 
 ## Phase 1 - Workshop And Core Tools
 
@@ -36,11 +38,11 @@ Planned groups:
 
 Current progress:
 
-- Foot micro switches have arrived.
+- Foot micro switches have arrived and are being wired. Blue signal and black ground leads with female Pi-header connectors are prepared; switch soldering, continuity checks, and GPIO tests remain.
 - Battery charger and 18650 cells have arrived.
 - All 14 Feetech STS3215 main servos have arrived, been assigned persistent IDs, centred before horn fitting, and assembled into the robot.
 - Two Waveshare serial bus servo driver boards have arrived. One board should be used for the first bench setup; the second can remain as a spare or future second bus.
-- The BNO055 IMU breakout and its header pins have arrived, but it is not connected to the Pi. Confirm orientation, pinout, and I2C wiring before integration.
+- The BNO055 IMU is connected to the Pi using its STEMMA QT socket. Chip-ID and live gravity checks passed. Mounting/axis agreement with the runtime and calibration status still need verification.
 - SG90 micro servos and 8 x 22 x 7 mm bearings have arrived.
 - Two 2S battery holders, a 5V 5A UBEC, XT30 connectors, DC barrel adapters, and red/black wire have arrived.
 - The original battery holders did not fit the rear-panel mounting area. A compact replacement holder has arrived, fits the reprinted rear panel, and has now been used in the completed 2S power-pack subassembly.
@@ -80,9 +82,9 @@ Planned work:
 
 Immediate sequence:
 
-1. Keep servo power off for sensor setup. Consult the v2 wiring diagram and actual BNO055 breakout labels; shut down the Pi and disconnect all power before GPIO wiring changes.
-2. Connect the BNO055 and confirm its mounting orientation. Enable/check I2C and verify sensor detection/readings without starting the motor runtime.
-3. Complete remaining foot-switch wiring, final board mounting, cable dressing, power integration, and controlled charging checks.
+1. Shut down the Pi and disconnect all power before wiring changes. Finish the foot-switch leads and insulation, then confirm each parallel pair opens/releases and closes when either switch is pressed using a multimeter.
+2. Connect the tested foot-switch leads and verify the left/right GPIO readings with internal pull-ups enabled. Record IMU calibration status and check forward/sideways tilts against runtime axis conventions without starting the motor runtime.
+3. Complete final board mounting, cable dressing, power-source verification, and controlled charging checks. Basic IMU detection/readings have passed; loaded supply testing remains outstanding.
 4. Review the recorded joint mapping, runtime reference positions, offsets, limits, and automatic startup behaviour before commanding any movement. The Pi read-only communication checkpoint is already complete.
 
 ## Phase 5 - Calibration And First Motion
@@ -93,7 +95,7 @@ Planned work:
 
 - Verify runtime calibration requirements against the completed pre-assembly horn alignment; do not assume realignment or ID changes are required.
 - Pi/controller read-only checks passed on 2026-11-09. Review a supported initial pose before commanding movement. S09's earlier collision remains to be explained; do not repeat assembled midpoint commands as a diagnostic.
-- Test IMU readings.
+- Build on the successful IMU detection/gravity tests by verifying mounting orientation, runtime axis mapping, and calibration status.
 - Validate contact switches.
 - Run basic pose and balance checks.
 - Document first stand and first walk attempts.

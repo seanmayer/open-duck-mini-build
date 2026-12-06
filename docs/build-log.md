@@ -1302,6 +1302,97 @@ Next:
 2. Check that the 150 mm cable reaches the intended IMU mounting point with slack, especially around the moving neck.
 3. Connect and verify the IMU over I2C with servo battery power off; record detection and sensor readings before treating the integration as complete.
 
+## 2026-12-06 - Pi IMU Checks and Foot-Switch Wire Preparation
+
+Status: The BNO055 is connected to the Raspberry Pi and returning live gravity readings. Blue signal and black ground leads are prepared for the foot switches. Switch soldering, continuity checks, GPIO contact tests, and IMU calibration/orientation checks remain to be completed.
+
+This checkpoint collects the recent wiring work and results reported from the Pi terminal. The hardware tests were not rerun during this documentation update. The earlier [Pi-to-servo communication checkpoint](#2026-11-09---pi-to-servo-communication-confirmed) remains the record of the successful checks of all 14 servos.
+
+### Wiring and photos
+
+- Connected the BNO055 using its STEMMA QT socket and the cable with individual female Pi-header connectors. The loose IMU headers did not need soldering.
+- Connected GPIO leads to the replacement Pi and continued accessing it over SSH. The UBEC-to-Pi supply wiring was also reported connected during this stage. Final power-source checks and performance under load remain outstanding.
+- Prepared foot-switch leads using 26 AWG stranded, silicone-insulated wire, female header connectors, and heat-shrink. Blue identifies the switch signal and black identifies ground.
+- These leads still need connecting to the switch terminals. The photo records wire preparation, with continuity and press/release behaviour still to be checked.
+
+![Prepared blue signal and black ground wires with female Pi-header connectors and heat-shrink](../photos/hardware/foot-switch-wires-prepared-2026-12-06.jpg)
+
+![Raspberry Pi Zero 2 W with GPIO leads connected during sensor integration](../photos/hardware/raspberry-pi-imu-connections-2026-12-06.jpg)
+
+The Pi photo also shows a cable in **PWR IN**. It documents the accessible wiring setup, without establishing battery-only operation or final board mounting. Both repository JPEG copies have been oriented for display and stripped of embedded metadata, including EXIF/GPS, camera details, capture timestamps, XMP/IPTC, thumbnails, and comments. The original HEIC files are unchanged.
+
+### Pi and IMU checks, and why they matter
+
+| Check | Reported result | What it establishes |
+| --- | --- | --- |
+| `ls /dev/i2c-1` | Initially missing; present after enabling I2C | Linux exposes the I2C interface used to communicate with the sensor. A missing device initially pointed to Pi setup before sensor troubleshooting. |
+| `sudo i2cget -y 1 0x28 0x00 b` | Initially `i2cget: command not found`; worked after installing `i2c-tools` | The missing command was a software-tool issue. It did not establish a wiring fault. |
+| BNO055 chip-ID read at address `0x28`, register `0x00` | `0xa0` | The sensor responds on the expected address with the BNO055 identification value. This checks communication and device identity. |
+| Python sensor test in the existing runtime `.venv` | Imports, sensor construction, and repeated `imu.gravity` reads succeeded | The installed Python environment can access the IMU through the driver. This takes the check beyond package installation and bus detection. |
+| Stationary gravity readings | Approximately `(-0.16, -0.30, -9.80)` m/s² | Provides a plausible stationary baseline, with gravity predominantly along the sensor's negative Z direction in this pose. |
+| Readings after tilting | Y increased to about `3.3–3.4`, while Z changed to about `-9.2` m/s² | The sensor responds to a change in orientation. The exact robot-axis directions still need a deliberate check against the runtime. |
+
+The chip-ID value is documented in the [Bosch BNO055 datasheet](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf). The command and successful response were:
+
+```text
+sudo i2cget -y 1 0x28 0x00 b
+0xa0
+```
+
+The Python test used the existing runtime environment and collected 20 readings, spaced half a second apart, on each run:
+
+```bash
+~/Open_Duck_Mini_Runtime/.venv/bin/python - <<'PY'
+import time
+import board
+import adafruit_bno055
+
+imu = adafruit_bno055.BNO055_I2C(board.I2C())
+time.sleep(1)
+for _ in range(20):
+    print("Gravity (x, y, z) in m/s²:", imu.gravity)
+    time.sleep(0.5)
+PY
+```
+
+Representative samples from the two reported runs, rounded to two decimal places:
+
+| Pose/sample | X (m/s²) | Y (m/s²) | Z (m/s²) |
+| --- | ---: | ---: | ---: |
+| Stationary baseline | -0.16 | -0.30 | -9.80 |
+| Tilted, early sample | 0.26 | 3.31 | -9.22 |
+| Tilted, later sample | 1.50 | 3.43 | -9.18 |
+
+These numbers describe the gravity vector resolved along the sensor's X, Y, and Z axes. They are acceleration units, not angles or distances. Gravity is present even when the robot is still. Tilting changes how much of that vector lies along each axis. The stationary sample has a total magnitude of approximately 9.81 m/s², which is a useful plausibility check. The signs depend on the sensor's orientation.
+
+The robot needs trustworthy body-orientation feedback for balance. Checking detection, a stationary baseline, and a response to tilt helps distinguish connection/software problems from later control or mechanical problems. Before the runtime uses this feedback, the sensor's physical mounting and software axis mapping need to agree about forward, sideways, and upright.
+
+The [Adafruit driver API](https://docs.circuitpython.org/projects/bno055/en/latest/api.html) provides separate gravity, calibration-status, mode, and axis-remapping properties. This session read gravity. It did not record calibration status, saved offsets, an explicit mode readback, or axis-remap settings. Driver construction initializes the sensor, so this is a sensor initialization/readings test. The script contains no servo commands, and no full robot runtime or balance test is recorded here.
+
+### Foot-switch connection plan
+
+Each foot has two microswitches. Wire their normally-open contacts in parallel so pressing either switch registers contact for that foot. Join COM to COM for the black ground lead and NO to NO for the blue signal lead. Leave NC unused. Confirm the terminals using their markings and a continuity test before soldering.
+
+| Foot | Blue signal lead | Black ground lead |
+| --- | --- | --- |
+| Left | GPIO22, physical header pin 15 | Pi GND, for example physical pin 14 if free |
+| Right | GPIO27, physical header pin 13 | Pi GND, for example physical pin 20 if free |
+
+The [upstream v2 foot-contact code](https://github.com/apirrone/Open_Duck_Mini_Runtime/blob/v2/mini_bdx_runtime/mini_bdx_runtime/feet_contacts.py) uses GPIO22 and GPIO27 with internal pull-ups. With those pull-ups enabled, an open switch reads high and a pressed switch connects the input to ground, reading low. No external pull-up resistor is needed for this arrangement. The runtime converts that low input into a contact-detected value. GPIO numbers and physical header-pin numbers are different numbering systems.
+
+### Power-work lesson from this stage
+
+An accidental contact between the USB-C charger board and the battery-pack wiring produced smoke. The cells were removed and measured approximately 4.09 V each. A burned positive wire going to the BMS was identified and subsequently reported repaired. The cell readings showed that the pack had not simply become empty. Recording the repair does not establish that the charger or BMS protection functions have been tested. Controlled charging and loaded supply checks remain open tasks.
+
+### Next session
+
+1. Shut down the Pi with `sudo poweroff`, allow it to halt, and disconnect all power before continuing wiring or soldering.
+2. Finish the foot-switch connections, cover any exposed conductor at the splices, and provide strain relief. Keep slack around moving joints.
+3. With the leads disconnected from the Pi, check each foot's parallel pair with the multimeter. Both switches released should be open circuit; pressing either should give continuity.
+4. Connect the tested leads and verify left/right press-and-release readings with internal pull-ups enabled, without sending motor commands.
+5. Record IMU calibration status and verify deliberate forward/sideways tilts and a return to the supported upright pose against the runtime's axis conventions. Keep the sensor mounting consistent during these checks.
+6. Continue final power, mounting, and cable checks. Review runtime joint mapping, offsets, limits, startup behaviour, and S09 clearance before any supported motion test. Generic assembled-joint centring remains unsuitable for this stage.
+
 ## Entry Template
 
 ```markdown

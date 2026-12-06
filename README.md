@@ -20,11 +20,15 @@ Replacement Pi checkpoint: the Raspberry Pi Zero 2 W with a pre-soldered GPIO he
 
 ![Replacement Raspberry Pi Zero 2 W with pre-soldered header, microSD card, and power connected](photos/hardware/raspberry-pi-zero-2w-presoldered-2026-11-07.jpg)
 
-Latest checkpoint (2026-11-09): all 14 servos now respond to read-only checks from the Pi through the Waveshare controller. Every servo reported torque disabled, error status 0, and 7.9–8.0V. The BNO055 IMU is not connected yet.
+Servo communication checkpoint (2026-11-09): all 14 servos responded to read-only checks from the Pi through the Waveshare controller. Every servo reported torque disabled, error status 0, and 7.9–8.0V.
 
 ![Pi-to-Waveshare servo communication bench setup beside the assembled robot](photos/hardware/pi-servo-communication-checkpoint-2026-11-09.jpg)
 
-IMU preparation: the [BNO055 and its cable](docs/build-log.md#2026-11-17---bno055-imu-cable-received) are now documented. The cable matches the board's STEMMA QT socket and Pi header; the IMU is not connected or tested yet.
+Latest checkpoint (2026-12-06): the BNO055 is connected to the Pi. I2C chip identification and live gravity readings passed, including a response to tilt. Blue signal and black ground leads are prepared for the foot switches. The [new build-log entry](docs/build-log.md#2026-12-06---pi-imu-checks-and-foot-switch-wire-preparation) records the commands, results, reasons for each check, and remaining work.
+
+![Raspberry Pi with GPIO leads connected during IMU integration](photos/hardware/raspberry-pi-imu-connections-2026-12-06.jpg)
+
+![Prepared blue signal and black ground leads for the foot switches](photos/hardware/foot-switch-wires-prepared-2026-12-06.jpg)
 
 ## Attribution
 
@@ -38,7 +42,7 @@ Useful upstream links:
 
 ## Current Status
 
-Workshop setup and printing are complete enough to move forward. The main servo structure is assembled, and read-only checks of the complete servo chain have passed from both the laptop and the Raspberry Pi. The build is paused before BNO055 IMU wiring and sensor integration.
+Workshop setup and printing are complete enough to move forward. The main servo structure is assembled, and read-only checks of the complete servo chain have passed from both the laptop and the Raspberry Pi. The BNO055 is connected and returning gravity readings. Foot-switch wiring is in preparation, with contact testing and IMU orientation/calibration checks next.
 
 Printed so far: all required STL prints and optional TPU foot bottoms are complete. The PLA feet have been dry-fitted, and the TPU foot bottoms are ready for final fit checks.
 
@@ -48,11 +52,13 @@ The servo-controller bench milestone is now complete: the switched 7.4 V branch 
 
 The replacement Pi Zero 2 W with a pre-soldered header is now working over SSH using the existing microSD installation: Debian 12 (Bookworm), `aarch64`. The existing upstream `v2` runtime checkout and Python 3.11 virtual environment were checked: `mini-bdx-runtime` version `0.0.1` is installed in editable mode and `pip check` reports no broken requirements. Soldering/desoldering the original header was a difficult beginner lesson and damaged it; buying a pre-soldered replacement avoids further header repair for this build.
 
-The Pi is now connected to the Waveshare controller through the USB OTG adapter and data cable. Linux detected `/dev/ttyACM0`, Python opened the serial port at 1,000,000 baud, and all 14 servos passed ping/status checks with torque disabled, error status 0, and 7.9–8.0V reported. These results verify communication, not movement, loaded supply performance, calibration, or full runtime operation. The BNO055 is still unconnected. See the [communication checkpoint, full readings, and photo](docs/build-log.md#2026-11-09---pi-to-servo-communication-confirmed).
+The Pi-to-Waveshare USB OTG connection was verified on 2026-11-09. Linux detected `/dev/ttyACM0`, Python opened the serial port at 1,000,000 baud, and all 14 servos passed ping/status checks with torque disabled, error status 0, and 7.9–8.0V reported. See the [communication checkpoint, full readings, and photo](docs/build-log.md#2026-11-09---pi-to-servo-communication-confirmed).
+
+The latest sensor checks confirmed `/dev/i2c-1`, BNO055 chip ID `0xa0` at address `0x28`, and live gravity data through the runtime's Python environment. The stationary baseline was approximately `(-0.16, -0.30, -9.80)` m/s², and the readings changed when tilted. These establish sensor communication and a plausible response to orientation changes. Calibration status, robot-axis mapping, loaded supply performance, and full runtime operation remain to be verified. The foot-switch leads are prepared, with switch soldering and electrical tests pending.
 
 ## Project Progress
 
-Updated: 2026-11-17
+Updated: 2026-12-06
 
 Progress is tracked as a practical build estimate rather than an exact percentage. Printing progress is counted from the required printed part quantities in [docs/printing-progress.md](docs/printing-progress.md). The optional TPU foot bottoms are complete as an upgrade to the PLA feet.
 
@@ -65,18 +71,18 @@ Printing progress        [##########] 100%  49 / 49 required printed parts + TPU
 | --- | ---: | --- |
 | Workshop setup | 100% | Core tools, soldering setup, fasteners, inserts, wire, and consumables are ready. |
 | 3D printing and fit checks | 100% | All required STL prints and optional TPU foot bottoms are complete. PLA feet have been dry-fitted. |
-| Hardware sourcing | 85% | Main hardware is received, including the replacement Pi, installed microSD card, and now-tested USB OTG adapter/data cable. The BNO055 is received but not connected. |
+| Hardware sourcing | 85% | Main hardware is received, including the replacement Pi, installed microSD card, and tested USB OTG adapter/data cable. The BNO055 and QT cable are connected; foot-switch wire and female header connectors are available. |
 | Mechanical assembly | 60% | The main body, leg, neck, and head servo assemblies are fitted and the S01–S14 servo chain is routed. Final cable dressing, clearances, joint limits, and calibration remain. |
-| Electronics and power | 55% | Pack wiring and Pi-to-controller communication are checked; all 14 servos reported 7.9–8.0V with torque disabled. IMU/remaining sensor wiring, final power integration, controlled USB-C charging, and supply behaviour under safe mechanical loads remain unverified. |
+| Electronics and power | 55% | Pack output and Pi-to-controller communication have been checked. BNO055 detection/gravity tests passed and foot-switch leads are prepared. Switch completion, final power verification, controlled USB-C charging, and supply behaviour under safe mechanical loads remain outstanding. |
 | Calibration and first motion | 5% | IDs are programmed and read-only status checks are working. Per-joint zero offsets, safe limits, torque tests, and coordinated motion have not yet been completed. |
-| Software and runtime experiments | In progress | Pi boot/SSH, existing v2 installation/dependency checks, USB detection, Python serial access, and read-only communication with all 14 servos are verified. IMU integration and full runtime operation remain untested. |
+| Software and runtime experiments | In progress | Pi boot/SSH, v2 installation/dependency checks, USB serial access, all 14 servo status checks, and BNO055 I2C/gravity readings are verified. IMU calibration/axis mapping, foot-contact inputs, and full runtime operation remain untested. |
 
 Current next steps:
 
-1. With servo battery power off, prepare BNO055 IMU integration. Review the [actual board and connector options](docs/build-log.md#2026-11-10---bno055-imu-reference-photo), choose a suitable cable or header connection, and confirm its pin labels and mounting orientation against the [v2 wiring diagram](https://github.com/apirrone/Open_Duck_Mini/blob/v2/docs/open_duck_mini_v2_wiring_diagram.png). Shut down the Pi and disconnect all power before GPIO wiring changes.
-2. Connect the IMU, enable/check I2C, and verify sensor readings and orientation without starting the motor runtime or powering the servo chain.
+1. Shut down the Pi and disconnect all power, then finish soldering and insulating the foot-switch leads. Verify each foot's parallel COM/NO connections with a multimeter before connecting to GPIO.
+2. Check left/right foot-contact readings with internal pull-ups enabled. Record IMU calibration status and compare deliberate forward/sideways tilts and the upright baseline with the runtime's mounting and axis conventions. Use sensor-only checks without starting the motor runtime.
 3. Review the runtime's S01–S14 joint mapping, reference positions, offsets, limits, and any automatic torque/pose commands. Read-only communication is now verified; a movement demo is not the next test.
-4. Complete remaining foot-switch/electronics wiring, final board mounting and cable dressing, power integration, and controlled USB-C charging checks. Leave covers accessible while checks are outstanding.
+4. Complete remaining electronics wiring, final board mounting and cable dressing, power-source verification, and controlled USB-C charging checks. Leave covers accessible while checks are outstanding.
 5. Plan supported movement only after the startup pose, supply under load, and S09's clearance are understood; do not repeat bulk centring or arbitrary individual midpoint commands on the assembled robot.
 
 These are verification steps, not a decision to redo horn alignment or change servo IDs. The Pi itself does not prevent mechanical collisions, and smaller movement increments cannot make an unreachable target safe.
