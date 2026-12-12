@@ -6,7 +6,7 @@ This roadmap keeps the build phased so purchases and work stay manageable.
 
 All 14 main servos are assembled and daisy chained, their IDs have been verified, and the physical joint mapping is recorded. Horn centring/alignment was completed before fitting and the cables have slack. The replacement Pi has working OS/SSH access and an existing v2 runtime installation with passing dependency checks. All 14 IDs passed Pi ping/status checks on 2026-11-09 with torque disabled, error status 0, and 7.9–8.0V reported.
 
-The BNO055 is now connected through its STEMMA QT cable. I2C chip identification and Python gravity readings passed, including a response to tilt. Blue/black foot-switch leads are prepared. The immediate tasks are completing and testing those switch connections, recording IMU calibration status, and checking its axis orientation against the runtime. See the [latest results, explanations, and photos](build-log.md#2026-12-06---pi-imu-checks-and-foot-switch-wire-preparation).
+The BNO055 is now connected through its STEMMA QT cable. I2C chip identification and Python gravity readings passed, including a response to tilt. The foot switches now press and release after a contact plate was filed to remove mechanical binding. The immediate tasks are recording IMU calibration status and checking its axis orientation against the runtime. See the [latest results, explanations, and photos](build-log.md#2026-12-06---pi-imu-checks-and-foot-switch-wire-preparation).
 
 ## Phase 1 - Workshop And Core Tools
 
@@ -38,7 +38,7 @@ Planned groups:
 
 Current progress:
 
-- Foot micro switches have arrived and are being wired. Blue signal and black ground leads with female Pi-header connectors are prepared; switch soldering, continuity checks, and GPIO tests remain.
+- Foot micro switches are connected and working. A printed contact plate was filed because it held a switch plunger down; Raspberry Pi testing now shows the switches press and release.
 - Battery charger and 18650 cells have arrived.
 - All 14 Feetech STS3215 main servos have arrived, been assigned persistent IDs, centred before horn fitting, and assembled into the robot.
 - Two Waveshare serial bus servo driver boards have arrived. One board should be used for the first bench setup; the second can remain as a spare or future second bus.

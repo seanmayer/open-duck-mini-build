@@ -1393,6 +1393,27 @@ An accidental contact between the USB-C charger board and the battery-pack wirin
 5. Record IMU calibration status and verify deliberate forward/sideways tilts and a return to the supported upright pose against the runtime's axis conventions. Keep the sensor mounting consistent during these checks.
 6. Continue final power, mounting, and cable checks. Review runtime joint mapping, offsets, limits, startup behaviour, and S09 clearance before any supported motion test. Generic assembled-joint centring remains unsuitable for this stage.
 
+## 2026-12-12 - Foot Contact Switches Working
+
+Status: Both foot contact switches now press and release as expected. The electrical wiring was sound. The printed contact plate was binding against a switch and holding it down. Filing the plate with a small file cleared the interference.
+
+What changed:
+
+- Filed the 3D-printed contact plate so it no longer jams the switch plunger.
+- Retested the foot sensors with the Raspberry Pi test script. The inputs now change between released and pressed as the switches move.
+- Added the test script at [`scripts/test_foot_switches.py`](../scripts/test_foot_switches.py). It uses the runtime's existing `FeetContacts` reader, prints a state only when it changes, and releases the GPIO pins when stopped with Ctrl+C.
+- Added a photo of the foot switch assembly and the Pi during the successful mechanical adjustment.
+
+![Foot contact switches after filing the printed contact plate to clear the switch plungers](../photos/hardware/foot-switch-contact-plate-filed-2026-12-12.jpg)
+
+This resolved the earlier symptom where both inputs appeared pressed continuously. The Pi and switch wiring were reading the contact plate's mechanical interference correctly.
+
+Next:
+
+1. Confirm both switches on each foot activate and release after the adjustment.
+2. Keep the switch wiring and contact plates clear of moving joints as the foot assemblies are closed.
+3. Continue IMU calibration/orientation checks and inspect runtime startup and joint limits before any servo motion test.
+
 ## Entry Template
 
 ```markdown
