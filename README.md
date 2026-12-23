@@ -6,6 +6,11 @@ This repository is my build journal for the Open Duck Mini v2: sourcing parts, p
 
 ## Build Preview
 
+Latest build photo (2026-12-23). The Duck is on its stand with the front shell fitted. Walking has begun in TNKR Studio and remains unstable.
+
+![RoboDuck Mini on its stand with the front shell and head fitted](photos/assembly/duck-walking-progress-2026-12-23.jpg)
+
+
 The main body, leg, neck, and head servo assemblies are complete. These photos follow the build from early servo fitting to the assembled structure:
 
 ![Assembly progress](photos/assembly/assembly-progress-0918-2026-09-23.jpeg)
@@ -42,52 +47,36 @@ Useful upstream links:
 
 ## Current Status
 
-Workshop setup and printing are complete enough to move forward. The main servo structure is assembled, and read-only checks of the complete servo chain have passed from both the laptop and the Raspberry Pi. The BNO055 is connected and returning gravity readings. Foot-switch wiring is in preparation, with contact testing and IMU orientation/calibration checks next.
+The main body, legs, neck and head servo assemblies are fitted. All 14 main servos have persistent IDs and a recorded joint mapping. The Pi communicates with the Waveshare controller, BNO055 and foot switches. The replacement Pi Zero 2 W has a pre-soldered header after the original header was damaged during soldering.
 
-Printed so far: all required STL prints and optional TPU foot bottoms are complete. The PLA feet have been dry-fitted, and the TPU foot bottoms are ready for final fit checks.
+Physical zero positions were recorded and the servo midpoints calibrated. Supported startup and walking trials followed. TNKR Studio is now connected to the Pi runtime with the custom S01–S14 mapping and saved offsets. Initial walking works but is unstable. Gait tuning and repeatable forward movement remain to be developed.
 
-Hardware sourcing is well underway. The foot micro switches, main STS3215 servos, SG90 servos, BNO055 IMU, Waveshare serial bus servo driver boards, main power switch, battery charger, 18650 cells, 8 x 22 x 7 mm bearings, 5V UBEC, XT30 connectors, DC barrel adapters, red/black wire, Loctite 243, 2S BMS/protection boards, a DC barrel power adapter, a 4K HDMI cable, Raspberry Pi support parts, and a Raspberry Pi Zero 2 W have arrived. A compact replacement 2S battery holder has also arrived, fits the reprinted rear panel, and is now wired into a completed 2S power-pack subassembly. Pack voltages, switch operation, the UBEC's switched 5V output, and the raw battery-voltage branch have been checked with a multimeter. The USB-C charging board is wired, but charging still needs a controlled test before regular use.
+The Pi stopped during a walk when power was lost. It booted independently on its USB supply. A loose red UBEC lead at the Pi header was subsequently found. Secure the 5 V connection and verify supply performance under load before further walking. A lit Waveshare LED only confirms its own power branch.
 
-The servo-controller bench milestone is now complete: the switched 7.4 V branch was measured before connection, the Waveshare controller was connected to the laptop, all 14 STS3215 servo IDs were programmed and power-cycle verified, and the complete S01–S14 chain has responded to read-only status checks. The servos were centred and their horns aligned before fitting; the physical joint-to-ID mapping is recorded and the cables have slack. S09's collision during an assembled centre command has not established an alignment or configuration fault; its cause still needs to be understood before further powered movement.
+The head is slightly damaged and needs reprinting. The current head remains usable for testing. Mechanical fitting of the expression components is next, including the ears and eye/projector parts as available. Camera, audio and lighting integration still need checking. A custom front-shell battery indicator is an optional idea for the end of the build.
 
-The replacement Pi Zero 2 W with a pre-soldered header is now working over SSH using the existing microSD installation: Debian 12 (Bookworm), `aarch64`. The existing upstream `v2` runtime checkout and Python 3.11 virtual environment were checked: `mini-bdx-runtime` version `0.0.1` is installed in editable mode and `pip check` reports no broken requirements. Soldering/desoldering the original header was a difficult beginner lesson and damaged it; buying a pre-soldered replacement avoids further header repair for this build.
-
-The Pi-to-Waveshare USB OTG connection was verified on 2026-11-09. Linux detected `/dev/ttyACM0`, Python opened the serial port at 1,000,000 baud, and all 14 servos passed ping/status checks with torque disabled, error status 0, and 7.9–8.0V reported. See the [communication checkpoint, full readings, and photo](docs/build-log.md#2026-11-09---pi-to-servo-communication-confirmed).
-
-The latest sensor checks confirmed `/dev/i2c-1`, BNO055 chip ID `0xa0` at address `0x28`, and live gravity data through the runtime's Python environment. The stationary baseline was approximately `(-0.16, -0.30, -9.80)` m/s², and the readings changed when tilted. These establish sensor communication and a plausible response to orientation changes. Calibration status, robot-axis mapping, loaded supply performance, and full runtime operation remain to be verified. The foot contact switches now press and release correctly after filing a printed contact plate that had been holding a switch down. The Pi test script and photo are recorded in the [latest build-log entry](docs/build-log.md#2026-12-12---foot-contact-switches-working).
+See the [latest build log](docs/build-log.md#2026-12-23---first-tnkr-walking-and-shell-progress) for the progress and remaining work.
 
 ## Project Progress
 
-Updated: 2026-12-06
+Updated: 2026-12-23
 
-Progress is tracked as a practical build estimate rather than an exact percentage. Printing progress is counted from the required printed part quantities in [docs/printing-progress.md](docs/printing-progress.md). The optional TPU foot bottoms are complete as an upgrade to the PLA feet.
+| Area | Status |
+| --- | --- |
+| Printing | Required prints and TPU feet completed. Reprint the damaged head. |
+| Hardware | Main motion, power and sensor hardware received. Confirm expression parts and remaining fasteners before ordering. |
+| Mechanical assembly | Main servo structure and front shell fitted. Expression components, final cable dressing and head replacement remain. |
+| Electronics | Pi, Waveshare, IMU and foot-switch communication checked. Loose Pi power lead found after a power interruption. Verify power under load and charging behaviour. |
+| Calibration and walking | Joint mapping and physical zeros recorded. Supported poses and initial TNKR walking tried. Walking is unstable and needs tuning. |
+| Software | TNKR Studio and Pi runtime connected. Preserve custom servo IDs and calibration when updating. |
 
-```text
-Overall build progress   [#######---] 63%
-Printing progress        [##########] 100%  49 / 49 required printed parts + TPU feet
-```
+### Next steps
 
-| Area | Progress | Status |
-| --- | ---: | --- |
-| Workshop setup | 100% | Core tools, soldering setup, fasteners, inserts, wire, and consumables are ready. |
-| 3D printing and fit checks | 100% | All required STL prints and optional TPU foot bottoms are complete. PLA feet have been dry-fitted. |
-| Hardware sourcing | 85% | Main hardware is received, including the replacement Pi, installed microSD card, and tested USB OTG adapter/data cable. The BNO055 and QT cable are connected; foot-switch wire and female header connectors are available. |
-| Mechanical assembly | 60% | The main body, leg, neck, and head servo assemblies are fitted and the S01–S14 servo chain is routed. Final cable dressing, clearances, joint limits, and calibration remain. |
-| Electronics and power | 55% | Pack output and Pi-to-controller communication have been checked. BNO055 detection/gravity tests passed and foot-switch leads are prepared. Switch completion, final power verification, controlled USB-C charging, and supply behaviour under safe mechanical loads remain outstanding. |
-| Calibration and first motion | 5% | IDs are programmed and read-only status checks are working. Per-joint zero offsets, safe limits, torque tests, and coordinated motion have not yet been completed. |
-| Software and runtime experiments | In progress | Pi boot/SSH, v2 installation/dependency checks, USB serial access, all 14 servo status checks, and BNO055 I2C/gravity readings are verified. IMU calibration/axis mapping, foot-contact inputs, and full runtime operation remain untested. |
-
-Current next steps:
-
-1. Shut down the Pi and disconnect all power, then finish soldering and insulating the foot-switch leads. Verify each foot's parallel COM/NO connections with a multimeter before connecting to GPIO.
-2. Check left/right foot-contact readings with internal pull-ups enabled. Record IMU calibration status and compare deliberate forward/sideways tilts and the upright baseline with the runtime's mounting and axis conventions. Use sensor-only checks without starting the motor runtime.
-3. Review the runtime's S01–S14 joint mapping, reference positions, offsets, limits, and any automatic torque/pose commands. Read-only communication is now verified; a movement demo is not the next test.
-4. Complete remaining electronics wiring, final board mounting and cable dressing, power-source verification, and controlled USB-C charging checks. Leave covers accessible while checks are outstanding.
-5. Plan supported movement only after the startup pose, supply under load, and S09's clearance are understood; do not repeat bulk centring or arbitrary individual midpoint commands on the assembled robot.
-
-These are verification steps, not a decision to redo horn alignment or change servo IDs. The Pi itself does not prevent mechanical collisions, and smaller movement increments cannot make an unreachable target safe.
-
-Progress notes: update this section whenever printing, sourcing, assembly, electronics, calibration, or software progress changes.
+1. Secure the Pi power connection and verify the 5 V rail and battery behaviour under load.
+2. Continue supported walking trials and review stability, IMU orientation/calibration, foot contacts and joint limits before longer floor runs.
+3. Fit expression components, checking power budgets and wiring for the ears, eyes, projector, audio and camera.
+4. Reprint the damaged head when ready and transfer the fitted parts.
+5. Leave the optional front-shell battery indicator until the core build is complete.
 
 ## Repository Layout
 
