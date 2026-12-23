@@ -80,6 +80,18 @@ This tracker records robot-specific parts as they are ordered, received, checked
 | Prepared blue/black foot-switch leads | [foot-switch-wires-prepared-2026-12-06.jpg](../photos/hardware/foot-switch-wires-prepared-2026-12-06.jpg) |
 | Raspberry Pi GPIO connections during IMU integration | [raspberry-pi-imu-connections-2026-12-06.jpg](../photos/hardware/raspberry-pi-imu-connections-2026-12-06.jpg) |
 
+## Expression and finishing parts
+
+| Item | Status | Next action |
+| --- | --- | --- |
+| SG90 ear servos | Received / fitted to head | Verify final signal and 5 V wiring and travel. |
+| Eye/projector LEDs and diffusers, projector reflector | Confirm stock | Fit mechanically and verify electrical ratings. |
+| Speaker, amplifier and microphone | Confirm stock | Check model compatibility and audio wiring. |
+| Pi camera and ribbon | Confirm stock | Check Zero 2 W camera cable compatibility. |
+| Power distribution and cable strain relief | Confirm stock | Choose connectors rated for the actual wire sizes and loads. Secure the Pi UBEC lead. |
+| Replacement head print | Reprint planned | Existing head is slightly damaged and usable for testing. |
+| Custom front battery indicator | Optional / deferred | Design after the core build and expression fitting. |
+
 ## Next Checks
 
 - Verify USB-C charging operation in a controlled test before relying on onboard charging.

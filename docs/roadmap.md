@@ -2,11 +2,11 @@
 
 This roadmap keeps the build phased so purchases and work stay manageable.
 
-## Current Focus - 2026-12-06
+## Current Focus - 2026-12-23
 
-All 14 main servos are assembled and daisy chained, their IDs have been verified, and the physical joint mapping is recorded. Horn centring/alignment was completed before fitting and the cables have slack. The replacement Pi has working OS/SSH access and an existing v2 runtime installation with passing dependency checks. All 14 IDs passed Pi ping/status checks on 2026-11-09 with torque disabled, error status 0, and 7.9–8.0V reported.
+The Duck has begun walking through TNKR Studio. The gait remains unstable. The custom servo map and saved offsets were preserved during setup. Pi, IMU and foot-switch communication have been checked. A loose Pi UBEC lead was found after a power interruption during walking. Secure the supply and verify it under load before further trials.
 
-The BNO055 is now connected through its STEMMA QT cable. I2C chip identification and Python gravity readings passed, including a response to tilt. The foot switches now press and release after a contact plate was filed to remove mechanical binding. The immediate tasks are recording IMU calibration status and checking its axis orientation against the runtime. See the [latest results, explanations, and photos](build-log.md#2026-12-06---pi-imu-checks-and-foot-switch-wire-preparation).
+Next, fit the expression components and finish cable routing. Reprint the slightly damaged head when ready. The optional front-shell battery indicator is deferred until the core build is complete. See the [latest build log](build-log.md#2026-12-23---first-tnkr-walking-and-shell-progress).
 
 ## Phase 1 - Workshop And Core Tools
 

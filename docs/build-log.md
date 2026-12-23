@@ -1414,6 +1414,29 @@ Next:
 2. Keep the switch wiring and contact plates clear of moving joints as the foot assemblies are closed.
 3. Continue IMU calibration/orientation checks and inspect runtime startup and joint limits before any servo motion test.
 
+## 2026-12-23 - First TNKR Walking and Shell Progress
+
+Status: The Duck has started walking using TNKR Studio. The gait is unstable and little tuning has been done so far. The front shell is fitted in the latest photo. The head has minor damage and is usable for testing until it is reprinted.
+
+![RoboDuck on the stand with front shell fitted and head exposed for further expression assembly](../photos/assembly/duck-walking-progress-2026-12-23.jpg)
+
+### Progress since the foot-switch checkpoint
+
+- Recorded physical zero positions for S01–S14 and calibrated servo midpoints. S12 was confirmed at 2047 ticks immediately after calibration.
+- Checked supported startup poses and developed crouch, stand-walk and floor-walk scripts. Early trials exposed mechanical limits and intermittent serial replies. The bench scripts remain experimental and require a supported robot and clear joint travel.
+- Tried stepping and short walking routines. Initial motion was largely on the spot. Later walking trials began using TNKR Studio, with stability still poor.
+- Backed up the original Pi runtime, bench scripts and duck_config.json before installing TNKR. The custom servo IDs and saved offsets were checked against the backup.
+- TNKR's IMU check initially failed because the gpiod Python dependency was missing. Installing it in the TNKR runtime environment restored the check. The BNO055 chip ID was 0xa0 and TNKR returned present=true.
+- The Pi lost power during a walking routine. It booted with its independent USB supply. The Waveshare LED still lit from the battery branch; a loose red UBEC lead at the Pi header was then found. The 5 V connection needs secure strain relief and a loaded supply check.
+
+### Remaining work
+
+- Tune the walking behaviour gradually. Record repeatable results, clearance, contact readings and IMU orientation/calibration. Use the stand for supported checks and keep a power cutoff accessible.
+- Verify battery, BMS, charging and loaded supply behaviour. The earlier charger/BMS short produced smoke and a burned positive lead; the wire was repaired. Charging and protection performance still need verification.
+- Fit the expression components next. Confirm the parts on hand and plan the ear servo, eye/projector LED, audio and camera wiring. Check the 5 V current budget and connector wire sizes before adding loads.
+- Reprint the slightly damaged head and transfer the components when the replacement is ready. The existing head can remain in use for testing.
+- Consider a custom battery indicator on the front shell at the end of the build. Its design and parts are undecided.
+
 ## Entry Template
 
 ```markdown
