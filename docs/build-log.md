@@ -1460,3 +1460,29 @@ Next:
 
 -
 ```
+
+## 2026-12-28 - Ear Servo Wiring Plan
+
+Status: The two SG90 ear servos are fitted. The wiring layout is planned and documented. Final electrical connection and movement testing remain to be confirmed.
+
+![Illustrated UBEC, WAGO and Raspberry Pi ear servo wiring plan](diagrams/ear-servo-wiring-plan.png)
+
+### Connection plan
+
+The regulated 5 V UBEC output supplies the Pi and both SG90 servos through two separate WAGO 221 connectors. Each connector has five internally joined positions. Reserve one block for 5 V and the other for ground. The positions within each block are interchangeable.
+
+| Connection | Supply | Ground | Signal |
+| --- | --- | --- | --- |
+| UBEC output | +5 V WAGO | Ground WAGO | — |
+| Raspberry Pi | Physical pin 2 (5 V) | Physical pin 6 (GND) | — |
+| Left ear SG90 | Red to +5 V WAGO | Brown/black to ground WAGO | Yellow/orange to physical pin 33 (GPIO13) |
+| Right ear SG90 | Red to +5 V WAGO | Brown/black to ground WAGO | Yellow/orange to physical pin 32 (GPIO12) |
+
+Left and right refer to the Duck's own sides. The signal pin assignments follow the [upstream v2 antenna controller](https://github.com/apirrone/Open_Duck_Mini_Runtime/blob/v2/mini_bdx_runtime/mini_bdx_runtime/antennas.py). Each signal connects directly to its own Pi GPIO. The illustration shows the electrical destinations; use the [Raspberry Pi header documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio) to locate the physical pins.
+
+### Wiring checks and next steps
+
+- Shut down the Pi and disconnect batteries and USB power before wiring. Use matching servo extensions or suitable pigtails to preserve the servo plugs.
+- Confirm the wire size suits the WAGO 221-415. Its fine-stranded copper range starts at 0.14 mm². Strip 11 mm, lift the lever, insert the wire fully and close the lever. Secure the connectors and provide strain relief at the Pi.
+- Check continuity and polarity with power disconnected. Verify the UBEC output is approximately 5 V before connecting the Pi and servos. Check the total current demand and voltage under load, especially given the earlier loose Pi power lead.
+- Test each ear over a small range with the mechanism clear. Record the results before enabling the runtime's antenna feature.
